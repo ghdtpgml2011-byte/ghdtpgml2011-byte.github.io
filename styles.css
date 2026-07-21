@@ -1,0 +1,67 @@
+:root {
+  color-scheme: dark;
+  --bg: #07100d;
+  --surface: #0c1b16;
+  --line: #2c6f51;
+  --text: #e3f5e9;
+  --muted: #91b5a0;
+  --accent: #6dff9c;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 0 6vw;
+  border-bottom: 1px solid var(--line);
+  background: rgba(7, 16, 13, 0.96);
+}
+
+.brand, .site-nav a { color: var(--text); text-decoration: none; }
+.brand { font-weight: 700; letter-spacing: 0.08em; }
+.site-nav { display: flex; gap: 1.5rem; }
+.site-nav a { color: var(--muted); }
+.site-nav a:hover, .site-nav a:focus-visible, .brand:focus-visible { color: var(--accent); }
+.menu-toggle { display: none; }
+
+main { max-width: 1100px; margin: 0 auto; }
+section { min-height: 60vh; padding: 12vh 6vw; border-bottom: 1px solid var(--line); }
+.eyebrow { margin: 0 0 1rem; color: var(--accent); font-size: 0.8rem; letter-spacing: 0.12em; }
+h1, h2 { margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(3rem, 9vw, 7rem); }
+h2 { font-size: clamp(2rem, 5vw, 4rem); }
+.intro { margin-top: 1.5rem; color: var(--muted); font-size: 1.25rem; }
+.games-section { background: var(--surface); }
+.game-status { color: var(--muted); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+@media (max-width: 640px) {
+  .site-header { padding: 0 1.25rem; }
+  .menu-toggle {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .site-nav { display: none; position: absolute; top: 64px; right: 1.25rem; left: 1.25rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); }
+  .site-nav.is-open { display: grid; gap: 0.75rem; }
+  section { min-height: 52vh; padding: 10vh 1.25rem; }
+}
