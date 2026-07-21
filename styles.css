@@ -21,14 +21,23 @@ body::before { position: fixed; inset: 0; z-index: 0; pointer-events: none; cont
 .site-nav a { color: var(--muted); }
 .site-nav a:hover, .site-nav a:focus-visible, .brand:focus-visible { color: var(--accent); }
 .menu-toggle { display: none; }
-main { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
-section { min-height: 52vh; padding: 12vh 6vw; border-bottom: 1px solid var(--line); }
-.hero { min-height: 78vh; display: grid; align-content: center; }
+main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
+section { min-height: 58vh; padding: 14vh 6vw; border-bottom: 1px solid var(--line); }
+section:not(.hero):not(.games-section) { display: grid; grid-template-columns: minmax(110px, 0.28fr) minmax(0, 1fr); column-gap: clamp(2rem, 6vw, 6rem); align-content: start; }
+section:not(.hero):not(.games-section) > .eyebrow { grid-column: 1; grid-row: 1; margin-top: 0.55rem; }
+section:not(.hero):not(.games-section) > h2,
+section:not(.hero):not(.games-section) > .section-copy,
+section:not(.hero):not(.games-section) > .editorial-profile { grid-column: 2; }
+.hero { min-height: 82vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
 .eyebrow { margin: 0 0 1rem; color: var(--accent); font-size: 0.8rem; letter-spacing: 0.12em; }
 h1, h2 { margin: 0; line-height: 1.1; }
-h1 { font-size: clamp(3rem, 9vw, 7rem); }
-h2 { font-size: clamp(2rem, 5vw, 4rem); }
+h1 { max-width: 8ch; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.5rem, 9vw, 7rem); font-weight: 400; letter-spacing: 0; }
+h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 400; letter-spacing: 0; }
 .intro, .section-copy { color: var(--muted); font-size: 1.15rem; }
+.intro { max-width: 36rem; margin-top: 1.5rem; font-size: 1.35rem; }
+.section-copy { max-width: 43rem; margin-top: 1.5rem; }
+.hero .eyebrow { border-left: 2px solid var(--hot); padding-left: 0.75rem; }
+.hero::after { width: min(100%, 22rem); height: 1px; margin-top: 3rem; background: var(--hot); content: ""; box-shadow: 0 0 16px rgba(255, 98, 199, 0.5); }
 .editorial-profile { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(280px, 1.18fr); align-items: end; gap: clamp(2rem, 7vw, 6rem); margin-top: 2rem; }
 .editorial-copy { max-width: 31rem; }
 .editorial-copy h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: 0; }
@@ -63,6 +72,8 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
   .site-nav { display: none; position: absolute; top: 64px; right: 1.25rem; left: 1.25rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); }
   .site-nav.is-open { display: grid; gap: 0.75rem; }
   section { min-height: 44vh; padding: 10vh 1.25rem; }
+  section:not(.hero):not(.games-section) { display: block; }
+  section:not(.hero):not(.games-section) > .eyebrow { margin-bottom: 1rem; }
   .hero { min-height: 70vh; }
   .editorial-profile { grid-template-columns: 1fr; gap: 2.5rem; }
   .editorial-copy { max-width: none; }
