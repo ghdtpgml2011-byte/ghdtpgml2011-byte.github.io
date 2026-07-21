@@ -33,6 +33,10 @@ h2 { font-size: clamp(2rem, 5vw, 4rem); }
 .game-meta { display: flex; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; color: var(--muted); }
 .game-meta strong { color: var(--accent); }
 #game-status { color: var(--text); }
+.leaderboard { margin-bottom: 0.75rem; color: var(--muted); }
+.leaderboard h3 { margin: 0; color: var(--text); font-size: 1rem; }
+.leaderboard ol { display: flex; gap: 1rem; margin: 0.25rem 0 0; padding-left: 1.25rem; }
+.leaderboard li { min-width: 3rem; }
 #game-board { display: block; width: min(100%, 240px); height: auto; aspect-ratio: 1 / 2; border: 1px solid var(--line); background: #030806; image-rendering: pixelated; }
 .game-actions, .game-controls { display: flex; gap: 0.75rem; margin-top: 1rem; }
 button { border: 1px solid var(--line); border-radius: 4px; padding: 0.65rem 0.9rem; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
