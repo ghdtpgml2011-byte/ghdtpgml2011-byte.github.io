@@ -6,62 +6,55 @@
   --text: #e3f5e9;
   --muted: #91b5a0;
   --accent: #6dff9c;
+  --danger: #ff8f8f;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  min-width: 320px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Segoe UI", Arial, sans-serif;
-  line-height: 1.6;
-}
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 64px;
-  padding: 0 6vw;
-  border-bottom: 1px solid var(--line);
-  background: rgba(7, 16, 13, 0.96);
-}
-
+body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; }
+.site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 6vw; border-bottom: 1px solid var(--line); background: rgba(7, 16, 13, 0.96); }
 .brand, .site-nav a { color: var(--text); text-decoration: none; }
 .brand { font-weight: 700; letter-spacing: 0.08em; }
-.site-nav { display: flex; gap: 1.5rem; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 1rem; }
 .site-nav a { color: var(--muted); }
 .site-nav a:hover, .site-nav a:focus-visible, .brand:focus-visible { color: var(--accent); }
 .menu-toggle { display: none; }
-
 main { max-width: 1100px; margin: 0 auto; }
-section { min-height: 60vh; padding: 12vh 6vw; border-bottom: 1px solid var(--line); }
+section { min-height: 52vh; padding: 12vh 6vw; border-bottom: 1px solid var(--line); }
+.hero { min-height: 78vh; display: grid; align-content: center; }
 .eyebrow { margin: 0 0 1rem; color: var(--accent); font-size: 0.8rem; letter-spacing: 0.12em; }
 h1, h2 { margin: 0; line-height: 1.1; }
 h1 { font-size: clamp(3rem, 9vw, 7rem); }
 h2 { font-size: clamp(2rem, 5vw, 4rem); }
-.intro { margin-top: 1.5rem; color: var(--muted); font-size: 1.25rem; }
+.intro, .section-copy { color: var(--muted); font-size: 1.15rem; }
 .games-section { background: var(--surface); }
-.game-status { color: var(--muted); }
-
+.game-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; margin-top: 2rem; }
+.game-panel { width: min(100%, 420px); }
+.game-meta { display: flex; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; color: var(--muted); }
+.game-meta strong { color: var(--accent); }
+#game-status { color: var(--text); }
+#game-board { display: block; width: min(100%, 240px); height: auto; aspect-ratio: 1 / 2; border: 1px solid var(--line); background: #030806; image-rendering: pixelated; }
+.game-actions, .game-controls { display: flex; gap: 0.75rem; margin-top: 1rem; }
+button { border: 1px solid var(--line); border-radius: 4px; padding: 0.65rem 0.9rem; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+button:hover:not(:disabled), button:focus-visible { border-color: var(--accent); color: var(--accent); }
+button:disabled { cursor: not-allowed; opacity: 0.45; }
+.game-controls { display: grid; justify-items: center; width: 180px; }
+.game-controls > div { display: flex; gap: 0.5rem; }
+.game-controls button { width: 48px; height: 48px; padding: 0; }
+.game-help { color: var(--muted); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   .site-header { padding: 0 1.25rem; }
-  .menu-toggle {
-    display: block;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--text);
-    cursor: pointer;
-  }
+  .menu-toggle { display: block; }
   .site-nav { display: none; position: absolute; top: 64px; right: 1.25rem; left: 1.25rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); }
   .site-nav.is-open { display: grid; gap: 0.75rem; }
-  section { min-height: 52vh; padding: 10vh 1.25rem; }
+  section { min-height: 44vh; padding: 10vh 1.25rem; }
+  .hero { min-height: 70vh; }
+  .game-layout { justify-content: center; }
+}
+
+@media (max-width: 400px) {
+  .game-meta { font-size: 0.9rem; }
+  .game-actions button { flex: 1; padding-inline: 0.5rem; }
 }
